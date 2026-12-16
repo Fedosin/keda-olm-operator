@@ -45,6 +45,10 @@ func TestKedaControllerLifecycle(t *testing.T) {
 	ctx := t.Context()
 	c := newClient(t)
 
+	step(t, "CMA project roles work with OLM aggregation disabled", func(t *testing.T) {
+		verifyCMAProjectRoleAggregation(t, c)
+	})
+
 	t.Cleanup(func() {
 		cleanupCtx := context.Background()
 

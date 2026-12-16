@@ -137,6 +137,10 @@ func TestKedaUpgradeVerify(t *testing.T) {
 		verifyHPACreated(t, ctx, c)
 	})
 
+	step(t, "CMA project roles work with OLM aggregation disabled after upgrade", func(t *testing.T) {
+		verifyCMAProjectRoleAggregation(t, c)
+	})
+
 	step(t, "cleanup upgrade test resources", func(t *testing.T) {
 		cleanupUpgradeResources(t, ctx, c)
 	})
